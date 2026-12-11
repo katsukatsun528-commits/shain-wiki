@@ -1,6 +1,6 @@
 {
-  "name": "社内Wiki",
-  "short_name": "社内Wiki",
+  "name": "Wiki",
+  "short_name": "Wiki",
   "start_url": "./",
   "scope": "./",
   "display": "standalone",
@@ -8,6 +8,6 @@
   "theme_color": "#1f6f8b",
   "lang": "ja",
   "icons": [
-    { "src": "apple-touch-icon.png?v=1", "sizes": "180x180", "type": "image/png" }
+    { "src": "apple-touch-icon.png?v=2", "sizes": "180x180", "type": "image/png" }
   ]
 }

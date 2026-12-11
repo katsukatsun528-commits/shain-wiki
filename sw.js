@@ -1,5 +1,5 @@
-// 社内Wiki: オフライン用。新しい版に切り替えるときは CACHE の名前を変える。
-const CACHE = "wiki-v0.2";
+// Wiki: オフライン用。新しい版に切り替えるときは CACHE の名前を変える。
+const CACHE = "wiki-v0.3";
 const ASSETS = ["./", "./index.html", "./manifest.json", "./apple-touch-icon.png"];
 self.addEventListener("install", (e) => {
   e.waitUntil(caches.open(CACHE).then((c) => c.addAll(ASSETS)).then(() => self.skipWaiting()));
