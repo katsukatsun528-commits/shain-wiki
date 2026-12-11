@@ -1,0 +1,13 @@
+{
+  "name": "社内Wiki",
+  "short_name": "社内Wiki",
+  "start_url": "./",
+  "scope": "./",
+  "display": "standalone",
+  "background_color": "#ffffff",
+  "theme_color": "#1f6f8b",
+  "lang": "ja",
+  "icons": [
+    { "src": "apple-touch-icon.png?v=1", "sizes": "180x180", "type": "image/png" }
+  ]
+}

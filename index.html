@@ -1,0 +1,439 @@
+<!DOCTYPE html>
+<html lang="ja" data-theme="white">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>社内Wiki</title>
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="default">
+<meta name="apple-mobile-web-app-title" content="社内Wiki">
+<meta name="theme-color" content="#1f6f8b">
+<link rel="manifest" href="manifest.json">
+<link rel="apple-touch-icon" href="apple-touch-icon.png?v=1">
+<link rel="icon" type="image/png" href="data:image/png;base64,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">
+<style>
+:root{--bg:#fff;--card:#fff;--fg:#1c2530;--sub:#5b6773;--line:#dfe4e8;--pri:#1f6f8b;--priBg:#e6f2f6;--priFg:#fff;--warn:#9a5200;--warnBg:#fff4e5;--bad:#b91c1c;--badBg:#fdecec;--ok:#15803d;--okBg:#e8f6ec}
+html[data-theme=gray]{--bg:#eceef1;--card:#fff}
+html[data-theme=dark]{--bg:#12161b;--card:#1b2229;--fg:#e8edf1;--sub:#9aa7b3;--line:#2d3841;--pri:#5db8d6;--priBg:#1b3440;--priFg:#06222c;--warn:#f0b36a;--warnBg:#33271a;--bad:#f28b8b;--badBg:#371d1f;--ok:#7bd49a;--okBg:#183024}
+@media (prefers-color-scheme:dark){html[data-theme=auto]{--bg:#12161b;--card:#1b2229;--fg:#e8edf1;--sub:#9aa7b3;--line:#2d3841;--pri:#5db8d6;--priBg:#1b3440;--priFg:#06222c;--warn:#f0b36a;--warnBg:#33271a;--bad:#f28b8b;--badBg:#371d1f;--ok:#7bd49a;--okBg:#183024}}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--fg);font:16px/1.6 -apple-system,"Hiragino Sans","Noto Sans JP",sans-serif;-webkit-text-size-adjust:100%}
+button,input,select,textarea{font:inherit;color:inherit}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+header{position:sticky;top:0;z-index:20;background:var(--card);border-bottom:1px solid var(--line);padding:env(safe-area-inset-top) 12px 0}
+.hbar{max-width:680px;margin:0 auto;display:flex;align-items:center;gap:8px;min-height:52px}
+.hbar .t{font-weight:700;font-size:18px;color:var(--pri);flex:1;min-width:0;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.ver{font-size:12px;color:var(--sub);text-align:right;flex:none;white-space:nowrap}
+.ibtn{border:0;background:none;color:var(--pri);font-weight:700;min-height:44px;min-width:44px;padding:0 6px;cursor:pointer}
+main{max-width:680px;margin:0 auto;padding:12px 12px calc(110px + env(safe-area-inset-bottom))}
+.notice{background:var(--warnBg);color:var(--warn);border-radius:8px;padding:8px 12px;font-size:14px;margin-bottom:10px}
+.notice .btn{min-height:36px;margin-top:6px;padding:0 12px}
+.sbox input{width:100%;min-height:46px;border:1px solid var(--line);border-radius:10px;padding:8px 14px;background:var(--card)}
+.chips{display:flex;gap:8px;margin:10px 0;overflow-x:auto}
+.chip{flex:none;border:1px solid var(--line);background:var(--card);border-radius:20px;min-height:40px;padding:0 14px;cursor:pointer}
+.chip.on{background:var(--pri);color:var(--priFg);border-color:var(--pri)}
+.card{background:var(--card);border:1px solid var(--line);border-radius:12px}
+.row{padding:10px 14px;border-bottom:1px solid var(--line);cursor:pointer;min-height:56px}
+.row:last-child{border-bottom:0}
+.row .tt{font-weight:600}
+.row .sb{font-size:13px;color:var(--sub);display:flex;flex-wrap:wrap;gap:4px 8px;align-items:center}
+.row .sn{font-size:13px;color:var(--sub);margin-top:2px;word-break:break-all}
+.badge{display:inline-block;font-size:12px;border-radius:6px;padding:0 7px;background:var(--priBg);color:var(--pri);font-weight:600}
+.badge.w{background:var(--warnBg);color:var(--warn)}.badge.g{background:var(--okBg);color:var(--ok)}.badge.r{background:var(--badBg);color:var(--bad)}
+.nh{display:flex;align-items:center;gap:6px;min-height:46px;padding:0 12px;cursor:pointer;border-bottom:1px solid var(--line)}
+.nh .ar{width:18px;color:var(--sub)}.nh .cnt{margin-left:auto;font-size:13px;color:var(--sub)}
+.kids{margin-left:14px;border-left:2px solid var(--priBg)}
+.empty{padding:28px 14px;text-align:center;color:var(--sub)}
+.fab{position:fixed;right:max(16px,calc(50% - 324px));bottom:calc(20px + env(safe-area-inset-bottom));width:60px;height:60px;border-radius:30px;border:0;background:var(--pri);color:var(--priFg);font-size:32px;box-shadow:0 3px 10px rgba(0,0,0,.28);cursor:pointer;z-index:15}
+.crumb{font-size:13px;color:var(--sub);margin-bottom:4px}
+h1.dt{font-size:21px;margin:2px 0 8px;line-height:1.35}
+.meta{display:grid;grid-template-columns:auto 1fr;gap:2px 12px;font-size:14px;margin:10px 0;padding:10px 12px}
+.meta dt{color:var(--sub)}.meta dd{margin:0;word-break:break-all}
+.sec{margin:14px 0}.sec>h3{font-size:15px;margin:0 0 6px;color:var(--pri)}
+.body{padding:12px 14px;word-break:break-word}
+.body h2{font-size:19px;margin:18px 0 6px;padding-bottom:4px;border-bottom:2px solid var(--priBg)}
+.body h3{font-size:17px;margin:14px 0 4px}.body h4{font-size:16px;margin:12px 0 4px;color:var(--pri)}
+.body p{margin:6px 0}.body hr{border:0;border-top:1px solid var(--line);margin:14px 0}
+.steps{padding-left:0;list-style:none;counter-reset:s;margin:8px 0}
+.steps li{counter-increment:s;position:relative;padding:4px 0 8px 40px}
+.steps li::before{content:counter(s);position:absolute;left:0;top:4px;width:28px;height:28px;border-radius:14px;background:var(--pri);color:var(--priFg);font-weight:700;text-align:center;line-height:28px;font-size:14px}
+ul.ul{list-style:none;padding:0;margin:6px 0}
+ul.ul li{position:relative;padding:1px 0 1px 16px}
+ul.ul li:not(.ck)::before{content:"・";position:absolute;left:0}
+ul.ul li.ck{padding-left:0}
+pre.code{background:var(--priBg);border-radius:8px;padding:10px 12px;white-space:pre-wrap;word-break:break-all;font:14px/1.6 ui-monospace,Menlo,"Hiragino Sans",monospace;margin:8px 0}
+.call{border-radius:8px;padding:6px 12px;margin:10px 0;border-left:5px solid}
+.call b.lb{display:block;font-size:13px}
+.call p{margin:4px 0}
+.call.c1{background:var(--warnBg);border-color:var(--warn)}.call.c1 .lb{color:var(--warn)}
+.call.c2{background:var(--badBg);border-color:var(--bad)}.call.c2 .lb{color:var(--bad)}
+.call.c3{background:var(--priBg);border-color:var(--pri)}.call.c3 .lb{color:var(--pri)}
+.tbw{overflow-x:auto;margin:8px 0}
+table.tb{border-collapse:collapse;min-width:100%;font-size:15px}
+.tb th,.tb td{border:1px solid var(--line);padding:6px 8px;text-align:left;vertical-align:top}.tb th{background:var(--priBg);white-space:nowrap}
+.toc{padding:8px 14px;font-size:15px}.toc a{display:block;padding:3px 0;color:var(--pri);cursor:pointer}
+.toc a.n2{padding-left:16px;font-size:14px}
+.file{display:flex;align-items:center;gap:10px;padding:10px 12px;border-bottom:1px solid var(--line)}
+.file:last-child{border-bottom:0}
+.file .ic{flex:none;width:44px;height:44px;border-radius:8px;background:var(--priBg);color:var(--pri);font-weight:700;font-size:12px;display:flex;align-items:center;justify-content:center}
+.file .nm{flex:1;min-width:0;word-break:break-all}.file .nm small{display:block;color:var(--sub)}
+.btn{min-height:44px;padding:0 16px;border-radius:10px;border:1px solid var(--pri);background:var(--card);color:var(--pri);font-weight:600;cursor:pointer}
+.btn.p{background:var(--pri);color:var(--priFg)}.btn.d{border-color:var(--bad);color:var(--bad)}
+.btns{display:flex;flex-wrap:wrap;gap:8px;margin:14px 0}
+label.f{display:block;font-size:14px;color:var(--sub);margin:12px 0 4px}
+.in{width:100%;min-height:44px;border:1px solid var(--line);border-radius:8px;padding:8px 10px;background:var(--card)}
+textarea.in{min-height:90px;resize:vertical}
+.g2{display:grid;grid-template-columns:1fr 1fr;gap:8px}.g3{display:grid;grid-template-columns:1fr 1fr 1fr;gap:6px}
+.tbar{display:flex;gap:6px;overflow-x:auto;padding:6px 0}
+.tbar button{flex:none;min-height:40px;padding:0 12px;border:1px solid var(--line);background:var(--card);border-radius:8px;cursor:pointer}
+details.more{margin:10px 0}details.more summary{cursor:pointer;color:var(--pri);font-weight:600;min-height:40px;display:flex;align-items:center}
+.ov{position:fixed;inset:0;z-index:50;background:rgba(0,0,0,.45);display:flex;align-items:flex-end;justify-content:center}
+.sheet{background:var(--card);width:100%;max-width:680px;border-radius:16px 16px 0 0;padding:16px 16px calc(16px + env(safe-area-inset-bottom));max-height:90vh;overflow:auto}
+.sheet h3{margin:0 0 10px}
+.sheet .opt{display:flex;align-items:center;gap:10px;min-height:48px;padding:0 8px;border-radius:8px;cursor:pointer}
+.sheet .opt.on{background:var(--priBg);color:var(--pri);font-weight:700}
+.sheet .hd{color:var(--sub);font-size:14px;margin-top:14px}
+.full{position:fixed;inset:0;z-index:60;background:var(--bg);display:flex;flex-direction:column}
+.full .fh{display:flex;align-items:center;gap:8px;padding:env(safe-area-inset-top) 12px 0;background:var(--card);border-bottom:1px solid var(--line);min-height:52px}
+.full .fb{flex:1;overflow:auto;padding:12px}
+.paper{background:#fff;color:#111;max-width:600px;margin:0 auto;padding:22px 22px 14px;box-shadow:0 2px 10px rgba(0,0,0,.25);font-size:14px}
+.paper h1{font-size:20px;margin:0 0 2px;border-bottom:3px solid #1f6f8b;padding-bottom:4px}
+.paper .pc{font-size:12px;color:#555;margin-bottom:10px}
+.paper .pf{margin-top:18px;border-top:1px solid #999;padding-top:6px;font-size:11px;color:#444;display:flex;justify-content:space-between;gap:8px;flex-wrap:wrap}
+.paper .body{padding:0;color:#111}.paper .steps li::before{background:#1f6f8b;color:#fff}
+.paper .call{color:#111}.paper .call .lb{color:#111!important}
+.paper .tb th,.paper .tb td{border-color:#999}.paper .tb th{background:#e6f2f6}
+.paper pre.code{background:#f1f3f5}.paper .body hr{border-color:#999}
+.toast{position:fixed;left:50%;transform:translateX(-50%);bottom:calc(96px + env(safe-area-inset-bottom));background:#1c2530;color:#fff;padding:10px 16px;border-radius:10px;z-index:80;max-width:90%;font-size:14px}
+@media print{body>*:not(#ovroot){display:none!important}#ovroot>*:not(#pv){display:none!important}#pv{position:static!important;display:block!important}#pv .fh{display:none!important}#pv .fb{overflow:visible!important;padding:0!important}.paper{box-shadow:none;max-width:none;padding:0}.paper .call,.paper table,.paper pre{break-inside:avoid}}
+</style>
+</head>
+<body>
+<header><div class="hbar" id="hbar"></div></header>
+<main id="app"></main>
+<div id="ovroot"></div>
+<div id="toastroot"></div>
+<script>
+"use strict";
+var VER="v0.2",VDATE="2026/12/11";
+var KINDS=["自作マニュアル","規則","手順","外部資料","Web情報","その他"];
+var GUIDE_MB=300,MAGIC="WIKIBK01",DBNAME="wiki-v1";
+var S={pages:[],theme:"white",photo:800,maxmb:20,lastBackup:""};
+var V={name:"home",id:null},H={q:"",mode:"tree",open:{}},E=null;
+var idb=null,memFiles={},persistOK=false;
+var RE_UL=/^(\s*)([-*+・])\s+(\[[ xX]\]\s+)?(.*)$/,RE_OL=/^\s*\d+[.．)）]\s+(.*)$/,RE_HR=/^\s*([-*_])(\s*\1){2,}\s*$/;
+function $(s,r){return (r||document).querySelector(s)}
+function uid(){return "p"+Date.now().toString(36)+Math.random().toString(36).slice(2,6)}
+function esc(s){return String(s==null?"":s).replace(/[&<>"]/g,function(c){return {"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]})}
+function norm(s){return String(s||"").normalize("NFKC").toLowerCase().replace(/[ァ-ヶ]/g,function(c){return String.fromCharCode(c.charCodeAt(0)-0x60)})}
+function todayISO(){var d=new Date();return d.getFullYear()+"-"+String(d.getMonth()+1).padStart(2,"0")+"-"+String(d.getDate()).padStart(2,"0")}
+function fmtDate(iso){if(!iso)return "";var p=iso.split("-");if(p.length<3)return iso;var d=new Date(+p[0],+p[1]-1,+p[2]);return p[0]+"/"+p[1]+"/"+p[2]+"("+"日月火水木金土"[d.getDay()]+")"}
+function shortDate(iso){if(!iso)return "";var p=iso.split("-");return p.length<3?iso:p[1]+"/"+p[2]}
+function fmtSize(n){return n>=1048576?(n/1048576).toFixed(1)+"MB":Math.max(1,Math.round(n/1024))+"KB"}
+function fmtBig(n){return n>=1073741824?(n/1073741824).toFixed(2)+"GB":n>=1048576?(n/1048576).toFixed(1)+"MB":n>=1024?Math.round(n/1024)+"KB":n+"B"}
+function ftype(name,mime){var e=(name.split(".").pop()||"").toLowerCase();if(e==="pdf"||mime==="application/pdf")return "pdf";if(/^(xlsx|xls|xlsm|csv)$/.test(e))return "xlsx";if(/^(docx|doc)$/.test(e))return "docx";if(/^image\//.test(mime||"")||/^(jpe?g|png|gif|webp|heic)$/.test(e))return "image";return "other"}
+var FT={pdf:"PDF",xlsx:"Excel",docx:"Word",image:"画像",other:"ファイル"};
+function toast(m){var t=document.createElement("div");t.className="toast";t.textContent=m;$("#toastroot").appendChild(t);setTimeout(function(){t.remove()},3600)}
+function prog(m){var e=$("#prog");if(!e){e=document.createElement("div");e.id="prog";e.className="toast";$("#toastroot").appendChild(e)}e.textContent=m}
+function progDone(){var e=$("#prog");if(e)e.remove()}
+function days(iso){return Math.floor((Date.now()-new Date(iso).getTime())/86400000)}
+
+/* ---------- 保存（IndexedDB） ---------- */
+function openDB(){return new Promise(function(res){try{var r=indexedDB.open(DBNAME,1);r.onupgradeneeded=function(){var d=r.result;d.createObjectStore("kv");d.createObjectStore("files")};r.onsuccess=function(){res(r.result)};r.onerror=function(){res(null)}}catch(e){res(null)}})}
+function idbGet(st,k){return new Promise(function(res){if(!idb)return res(null);try{var q=idb.transaction(st).objectStore(st).get(k);q.onsuccess=function(){res(q.result||null)};q.onerror=function(){res(null)}}catch(e){res(null)}})}
+function idbPut(st,k,v){return new Promise(function(res){if(!idb)return res(false);try{var t=idb.transaction(st,"readwrite");t.objectStore(st).put(v,k);t.oncomplete=function(){res(true)};t.onerror=t.onabort=function(){res(false)}}catch(e){res(false)}})}
+function idbDel(st,k){return new Promise(function(res){if(!idb)return res(false);try{var t=idb.transaction(st,"readwrite");t.objectStore(st).delete(k);t.oncomplete=function(){res(true)};t.onerror=t.onabort=function(){res(false)}}catch(e){res(false)}})}
+async function save(){var ok=await idbPut("kv","db",JSON.stringify(S));if(!ok&&persistOK)toast("保存に失敗しました。バックアップを取ってください");return ok}
+async function putFile(id,f){memFiles[id]=f;if(idb){var ok=await idbPut("files",id,f);if(ok)delete memFiles[id];return ok}return false}
+async function getFile(id){if(memFiles[id])return memFiles[id];return await idbGet("files",id)}
+async function delFile(id){delete memFiles[id];await idbDel("files",id)}
+
+/* ---------- 本文の描画 ---------- */
+function inl(s){var t=esc(s).replace(/\*\*(.+?)\*\*/g,"<b>$1</b>");t=t.replace(/\[([^\]]+)\]\((https?:[^)\s]+)\)/g,"<a href=\"$2\" target=\"_blank\" rel=\"noopener\">$1</a>");return t.replace(/\[([^\]]+)\]\((?!https?:)[^)]*\)/g,"$1")}
+function callout(label,html){var c=label==="注意"?"c1":label==="重要"?"c2":"c3";return "<div class=\"call "+c+"\"><b class=\"lb\">"+(label==="注意"?"⚠ 注意":label==="重要"?"❗ 重要":"💡 ポイント")+"</b>"+html+"</div>"}
+function renderBody(t){
+var L=String(t||"").replace(/\r\n?/g,"\n").split("\n").map(function(s){return s.replace(/\s+$/,"")}),i=0,h="",toc=[],m;
+function blockStart(l){var tl=l.trim();return /^(#{1,6}\s|```|:::|!(注意|重要|ポイント)|\|)/.test(tl)||RE_HR.test(l)||RE_UL.test(l)||RE_OL.test(l)}
+while(i<L.length){var l=L[i],tl=l.trim();
+if(!tl){i++;continue}
+if(tl.indexOf("```")===0){var code=[];i++;while(i<L.length&&L[i].trim().indexOf("```")!==0){code.push(L[i]);i++}i++;h+="<pre class=\"code\">"+esc(code.join("\n"))+"</pre>";continue}
+if((m=tl.match(/^:::(注意|重要|ポイント)\s*(.*)$/))){var inner=[];i++;while(i<L.length&&L[i].trim()!==":::"){inner.push(L[i]);i++}i++;h+=callout(m[1],(m[2]?"<p><b>"+inl(m[2])+"</b></p>":"")+renderBody(inner.join("\n")).html);continue}
+if((m=tl.match(/^!(注意|重要|ポイント)\s*(.*)$/))){h+=callout(m[1],inl(m[2]));i++;continue}
+if(RE_HR.test(l)){h+="<hr>";i++;continue}
+if((m=tl.match(/^(#{1,6})\s+(.*)$/))){var n=Math.min(m[1].length,4),id="h"+toc.length+"_"+Math.random().toString(36).slice(2,5);toc.push({id:id,t:m[2],n:n>2?3:n});var hl=Math.max(2,Math.min(n,4));h+="<h"+hl+" id=\""+id+"\">"+inl(m[2])+"</h"+hl+">";i++;continue}
+if(RE_OL.test(l)){h+="<ol class=\"steps\">";while(i<L.length&&RE_OL.test(L[i])){h+="<li>"+inl(L[i].match(RE_OL)[1])+"</li>";i++}h+="</ol>";continue}
+if(RE_UL.test(l)){h+="<ul class=\"ul\">";while(i<L.length&&RE_UL.test(L[i])&&!RE_HR.test(L[i])){var u=L[i].match(RE_UL),d=Math.floor(u[1].replace(/\t/g,"  ").length/2),ck=u[3]?(/[xX]/.test(u[3])?"☑ ":"☐ "):"";h+="<li class=\""+(u[3]?"ck":"")+"\" style=\"margin-left:"+(d*18)+"px\">"+ck+inl(u[4])+"</li>";i++}h+="</ul>";continue}
+if(tl.charAt(0)==="|"){var rows=[];while(i<L.length&&L[i].trim().charAt(0)==="|"){rows.push(L[i].trim());i++}
+rows=rows.filter(function(r){return !/^\|?\s*:?-{2,}[\s|:-]*$/.test(r)});
+h+="<div class=\"tbw\"><table class=\"tb\">"+rows.map(function(r,k){var cs=r.replace(/^\|/,"").replace(/\|$/,"").split("|");return "<tr>"+cs.map(function(c){return k===0?"<th>"+inl(c.trim())+"</th>":"<td>"+inl(c.trim())+"</td>"}).join("")+"</tr>"}).join("")+"</table></div>";continue}
+var p=[inl(l)];i++;while(i<L.length&&L[i].trim()&&!blockStart(L[i])){p.push(inl(L[i]));i++}
+h+="<p>"+p.join("<br>")+"</p>"}
+return {html:h,toc:toc}}
+function plain(t){return String(t||"").replace(/^[\s#!|:>\-*+・`]+/gm,"").replace(/\*\*/g,"").replace(/\[([^\]]+)\]\([^)]*\)/g,"$1").replace(/\|/g," ")}
+
+/* ---------- Markdown（Obsidian）の取り込み ---------- */
+function unq(s){s=String(s).trim();if(/^".*"$|^'.*'$/.test(s))s=s.slice(1,-1);return s}
+function parseFM(s){var o={},L=s.split("\n"),i=0;while(i<L.length){var m=L[i].match(/^([^\s:#-][^:]*?):\s*(.*)$/);if(!m){i++;continue}var k=m[1].trim(),v=m[2].trim();
+if(v===""){var a=[];i++;while(i<L.length&&/^\s*-\s+/.test(L[i])){a.push(unq(L[i].replace(/^\s*-\s+/,"")));i++}o[k]=a;continue}
+if(/^\[.*\]$/.test(v)){o[k]=v.slice(1,-1).split(",").map(unq).filter(Boolean)}else o[k]=unq(v);i++}return o}
+function pick(o,ks){for(var i=0;i<ks.length;i++){if(o[ks[i]]!=null&&o[ks[i]]!=="")return o[ks[i]]}return null}
+function toCat(v){if(v==null)return [];var a=Array.isArray(v)?v:String(v).split(/\s*[\/>＞›»]\s*/);a=a.map(function(x){return String(x).trim()}).filter(Boolean);if(a.length>3)a=[a[0],a[1],a.slice(2).join("/")];return a}
+function calloutOf(q){
+var first=(q[0]||"").trim(),type="ポイント",mm,title="",rest=q.slice(1),inner=[];
+if((mm=first.match(/^\[!(\w+)\][+-]?\s*(.*)$/))){var t=mm[1].toLowerCase();type=/warning|caution|attention|bug/.test(t)?"注意":/danger|error|failure|fail|important/.test(t)?"重要":"ポイント";title=mm[2]}
+else{if(/^(⚠|❗|‼|🚨|⛔)/.test(first))type=/^⚠/.test(first)?"注意":"重要";first=first.replace(/^(⚠️?|❗|‼️?|🚨|⛔|📝|💡|ℹ️?|✅)\s*/,"");inner.push(first)}
+var out=["",":::"+type+(title?" "+title:"")];inner.concat(rest).forEach(function(x){out.push(x)});out.push(":::","");return out}
+function convertMD(src,title){
+var s=src.replace(/\r\n?/g,"\n").replace(/%%[\s\S]*?%%/g,"").replace(/<!--[\s\S]*?-->/g,"").replace(/==(.+?)==/g,"$1").replace(/__(.+?)__/g,"**$1**");
+var L=s.split("\n"),out=[],imgs=0,i=0,fence=false,dropH1=true,m;
+function fx(x){return x.replace(/!\[\[([^\]]+)\]\]/g,function(a,b){imgs++;return "（画像: "+b.split("|")[0]+"）"}).replace(/!\[([^\]]*)\]\(([^)]*)\)/g,function(a,al,u){imgs++;return "（画像: "+(al||u.split("/").pop())+"）"}).replace(/\[\[([^\]|#]+)(?:#[^\]|]*)?\|([^\]]+)\]\]/g,"$2").replace(/\[\[([^\]|#]+)(?:#[^\]]*)?\]\]/g,"$1").replace(/\s\^[A-Za-z0-9-]+\s*$/,"")}
+while(i<L.length){var l=L[i];
+if(/^\s*```/.test(l)){fence=!fence;out.push("```");i++;continue}
+if(fence){out.push(l);i++;continue}
+if(/^#{1,6}\s*(目次|もくじ|Contents?|TOC|Table of Contents)\s*$/i.test(l)){i++;while(i<L.length&&!/^#{1,6}\s/.test(L[i])&&!RE_HR.test(L[i]))i++;continue}
+if(dropH1&&(m=l.match(/^#\s+(.*)$/))){dropH1=false;if(norm(m[1].trim())===norm(title)){i++;continue}}
+if(/^\s*>/.test(l)){var q=[];while(i<L.length&&/^\s*>/.test(L[i])){q.push(fx(L[i].replace(/^\s*>\s?/,"")));i++}calloutOf(q).forEach(function(x){out.push(x)});continue}
+out.push(fx(l).replace(/^(\s*)[*+]\s/,"$1- "));i++}
+return {text:out.join("\n").replace(/\n{3,}/g,"\n\n").trim().replace(/^(\s*(-{3,}|\*{3,})[ \t]*\n)+/,"").trim(),imgs:imgs}}
+function parseMD(name,txt){
+var t=txt.replace(/^﻿/,"").replace(/\r\n?/g,"\n"),fm={},body=t,m=t.match(/^---\n([\s\S]*?)\n---[ \t]*(\n|$)/);
+if(m){fm=parseFM(m[1]);body=t.slice(m[0].length)}
+var title=pick(fm,["title","題名","タイトル"]);
+if(!title){var h=body.match(/^#\s+(.+)$/m);title=h?h[1].trim():name.replace(/\.[^.]+$/,"")}
+var cv=convertMD(body,title),tags=pick(fm,["tags","tag","タグ"]),kw=pick(fm,["kw","検索語","aliases","alias"]);
+tags=Array.isArray(tags)?tags:(tags?String(tags).split(/[,\s]+/):[]);kw=Array.isArray(kw)?kw:(kw?String(kw).split(/[,\s]+/):[]);
+var date=function(v){return v&&/^\d{4}-\d{2}-\d{2}/.test(String(v))?String(v).slice(0,10):""};
+var st=pick(fm,["status","状態"]),kd=pick(fm,["kind","種類"]);
+return {title:String(title),cat:toCat(pick(fm,["category","categories","cat","分類","カテゴリ"])),kw:tags.concat(kw).filter(function(x,i,a){return x&&a.indexOf(x)===i}).join(" "),
+created:date(pick(fm,["created","作成日"])),revised:date(pick(fm,["updated","modified","revised","改訂日","date"]))||date(pick(fm,["created","作成日"])),
+target:String(pick(fm,["target","対象"])||""),purpose:String(pick(fm,["purpose","用途","目的"])||""),vendor:String(pick(fm,["vendor","業者","メーカー"])||""),model:String(pick(fm,["model","型番"])||""),rev:String(pick(fm,["rev","版"])||""),
+status:st?(/publish|公開|public/i.test(st)?"公開":"下書き"):"",kind:KINDS.indexOf(kd)>=0?kd:"",body:cv.text,imgs:cv.imgs}}
+function folderCat(rp){if(!rp)return [];var p=rp.split("/");if(p.length<3)return [];p=p.slice(1,-1);for(var i=0;i<p.length;i++){if(p[i].charAt(0)===".")return null}return toCat(p)}
+async function startMDImport(list){
+var items=[],skipped=0;
+for(var k=0;k<list.length;k++){var f=list[k];if(!/\.(md|markdown|txt)$/i.test(f.name)){skipped++;continue}
+var fc=folderCat(f.webkitRelativePath||"");if(fc===null){skipped++;continue}
+try{var it=parseMD(f.name,await f.text());it.folder=fc;items.push(it)}catch(e){skipped++}}
+if(!items.length){toast("取り込めるMarkdownがありません");return}
+var imgs=items.reduce(function(a,x){return a+x.imgs},0),dup=items.filter(function(x){return S.pages.some(function(p){return norm(p.title)===norm(x.title)})}).length;
+var o=document.createElement("div");o.className="ov";
+o.innerHTML=catOpts()+"<div class=\"sheet\"><h3>Markdownを取り込む</h3><div>"+items.length+"件を読み込みました"+(skipped?"（対象外 "+skipped+"件）":"")+"</div><div class=\"crumb\" style=\"margin-top:4px\">"+items.slice(0,5).map(function(x){return esc(x.title)}).join("<br>")+(items.length>5?"<br>…ほか"+(items.length-5)+"件":"")+"</div>"+
+(imgs?"<div class=\"notice\" style=\"margin-top:8px\">画像の記述が "+imgs+" か所あります。画像は取り込めないため、本文には「（画像: 名前）」と残ります。</div>":"")+
+"<div class=\"g2\"><div><label class=\"f\">種類</label><select class=\"in\" id=\"i_kind\">"+KINDS.map(function(k){return "<option>"+k+"</option>"}).join("")+"</select></div><div><label class=\"f\">状態</label><select class=\"in\" id=\"i_st\"><option value=\"\">ファイルに従う</option><option>下書き</option><option>公開</option></select></div></div>"+
+"<label class=\"f\">分類（空欄なら、各ファイルの category やフォルダ名を使う）</label><div class=\"g3\"><input class=\"in\" id=\"i_c1\" list=\"dl1\" placeholder=\"分類1\"><input class=\"in\" id=\"i_c2\" list=\"dl2\" placeholder=\"分類2\"><input class=\"in\" id=\"i_c3\" list=\"dl3\" placeholder=\"分類3\"></div>"+
+"<label class=\"f\">同じ題名のページが "+dup+"件 あります</label><select class=\"in\" id=\"i_dup\"><option value=\"skip\">取り込まない（今のページを残す）</option><option value=\"over\">本文などを上書きする</option></select>"+
+"<div class=\"btns\"><button class=\"btn p\" data-x=\"go\">取り込む</button><button class=\"btn\" data-x=\"no\">やめる</button></div></div>";
+o.addEventListener("click",async function(e){var x=e.target.getAttribute("data-x");if(e.target===o||x==="no"){o.remove();return}
+if(x==="go"){var g=function(i){return $("#"+i,o).value},pc=[g("i_c1").trim(),g("i_c2").trim(),g("i_c3").trim()].filter(Boolean),over=g("i_dup")==="over",kd=g("i_kind"),st=g("i_st");o.remove();
+var added=0,upd=0,sk=0,t=todayISO(),catsAdded={};
+items.forEach(function(it){var cat=pc.length?pc:(it.cat.length?it.cat:(it.folder||[]));var ex=S.pages.filter(function(p){return norm(p.title)===norm(it.title)})[0];
+var f={title:it.title,cat:cat,kw:it.kw,target:it.target,purpose:it.purpose,vendor:it.vendor,model:it.model,rev:it.rev,revised:it.revised,body:it.body,kind:it.kind||kd,status:st||it.status||"下書き"};
+if(ex){if(!over){sk++;return}Object.keys(f).forEach(function(k){ex[k]=f[k]});ex.updated=t;upd++}
+else{S.pages.unshift(Object.assign({id:uid(),received:"",due:"",src:"",fetched:"",text:"",atts:[],created:it.created||t,updated:t},f));added++}
+for(var d=1;d<=cat.length;d++)H.open[cat.slice(0,d).join("\u0001")]=true});
+await save();H.q="";H.mode=S.pages.some(function(p){return !(p.cat&&p.cat.length)})&&!pc.length&&!items.some(function(x){return x.cat.length||(x.folder||[]).length})?"unsorted":"tree";
+toast("取り込み: 新規 "+added+"件"+(upd?"、上書き "+upd+"件":"")+(sk?"、同じ題名で除外 "+sk+"件":""));render()}});
+$("#ovroot").appendChild(o)}
+
+/* ---------- 共通部品 ---------- */
+function applyTheme(){document.documentElement.setAttribute("data-theme",S.theme||"white")}
+function catStr(c){return c&&c.length?c.join(" › "):"未整理"}
+function getPage(id){return S.pages.filter(function(p){return p.id===id})[0]}
+function confirmP(msg,label,cb){var o=document.createElement("div");o.className="ov";o.style.alignItems="center";
+o.innerHTML="<div class=\"sheet\" style=\"border-radius:16px;margin:16px\"><p style=\"margin:4px 0 14px\">"+esc(msg)+"</p><div class=\"btns\" style=\"justify-content:flex-end\"><button class=\"btn\" data-x=\"no\">やめる</button><button class=\"btn p\" data-x=\"ok\">"+esc(label)+"</button></div></div>";
+o.addEventListener("click",function(e){var x=e.target.getAttribute("data-x");if(x==="ok"){o.remove();cb()}else if(x==="no"||e.target===o){o.remove()}});$("#ovroot").appendChild(o)}
+function stats(){var files=0,fb=0;S.pages.forEach(function(p){(p.atts||[]).forEach(function(a){files++;fb+=a.size||0})});var tb=0;try{tb=new Blob([JSON.stringify(S)]).size}catch(e){}return {pages:S.pages.length,files:files,fb:fb,tb:tb,total:fb+tb}}
+function statsLine(){var s=stats();return "データ量: ページ "+s.pages+"件 ／ 資料 "+s.files+"件 ／ 合計 "+fmtBig(s.total)+"（目安 "+GUIDE_MB+"MBまで）"}
+function statsBlock(){var s=stats(),pct=Math.min(100,s.total/(GUIDE_MB*1048576)*100),near=pct>=80;
+return "<div class=\"hd\"><b>データ量</b></div><div style=\"height:12px;border-radius:6px;background:var(--line);overflow:hidden;margin:6px 0\"><div style=\"height:100%;width:"+Math.max(pct,1)+"%;background:"+(near?"var(--warn)":"var(--pri)")+"\"></div></div><div style=\"font-size:14px\">合計 "+fmtBig(s.total)+" ／ 目安 "+GUIDE_MB+"MB（"+pct.toFixed(1)+"%）"+(near?" <span class=\"badge w\">目安に近づいています</span>":"")+"</div><dl class=\"meta\" style=\"padding:6px 0\"><dt>ページ</dt><dd>"+s.pages+"件</dd><dt>資料ファイル</dt><dd>"+s.files+"件 ／ "+fmtBig(s.fb)+"</dd><dt>文字のデータ</dt><dd>"+fmtBig(s.tb)+"</dd></dl><div id=\"st_est\" style=\"font-size:13px;color:var(--sub)\"></div>"}
+async function prepFile(f){
+var rec=f;if(ftype(f.name,f.type)==="image")rec=await shrinkImage(f);
+if(rec.size>S.maxmb*1048576){toast(f.name+" は大きすぎます（上限 "+S.maxmb+"MB。設定で変えられます）");return null}return rec}
+function shrinkImage(f){return new Promise(function(res){try{var u=URL.createObjectURL(f),im=new Image();im.onload=function(){try{var m=Math.max(im.naturalWidth,im.naturalHeight),k=Math.min(1,S.photo/m),w=Math.max(1,Math.round(im.naturalWidth*k)),h=Math.max(1,Math.round(im.naturalHeight*k)),c=document.createElement("canvas");c.width=w;c.height=h;var x=c.getContext("2d");x.fillStyle="#fff";x.fillRect(0,0,w,h);x.drawImage(im,0,0,w,h);c.toBlob(function(b){URL.revokeObjectURL(u);if(b&&b.size<f.size)res(new File([b],f.name.replace(/\.[^.]+$/,"")+".jpg",{type:"image/jpeg"}));else res(f)},"image/jpeg",0.6)}catch(e){res(f)}};im.onerror=function(){URL.revokeObjectURL(u);res(f)};im.src=u}catch(e){res(f)}})}
+
+/* ---------- 画面 ---------- */
+function header(){var back=V.name!=="home",title=V.name==="edit"?(E&&E.isNew?"新規ページ":"編集"):V.name==="detail"?"ページ":"社内Wiki";
+$("#hbar").innerHTML=(back?"<button class=\"ibtn\" data-act=\"back\" aria-label=\"戻る\">‹ 戻る</button>":"")+"<div class=\"t\">"+title+"</div>"+(V.name==="home"?"<button class=\"ibtn\" data-act=\"settings\">設定</button>":"")+"<div class=\"ver\">"+VER+" / "+VDATE.replace(/\//g,"-")+"</div>"}
+function build(){var root={k:{},p:[]};S.pages.forEach(function(p){if(!p.cat||!p.cat.length)return;var n=root;p.cat.forEach(function(c){if(!n.k[c])n.k[c]={k:{},p:[]};n=n.k[c]});n.p.push(p)});return root}
+function cnt(n){var c=n.p.length;Object.keys(n.k).forEach(function(k){c+=cnt(n.k[k])});return c}
+function treeHTML(n,path){var keys=Object.keys(n.k).sort(),h="";
+keys.forEach(function(k){var pp=path.concat(k),key=pp.join("\u0001"),open=H.open[key];
+h+="<div class=\"node\"><div class=\"nh\" data-act=\"tog\" data-key=\""+esc(key)+"\"><span class=\"ar\">"+(open?"▾":"▸")+"</span><b>"+esc(k)+"</b><span class=\"cnt\">"+cnt(n.k[k])+"件</span></div>";
+if(open)h+="<div class=\"kids\">"+treeHTML(n.k[k],pp)+"</div>";h+="</div>"});
+if(path.length)n.p.forEach(function(p){h+=rowHTML(p)});return h}
+function dueNear(p){if(!p.due)return false;var d=new Date();d.setDate(d.getDate()+30);var lim=d.getFullYear()+"-"+String(d.getMonth()+1).padStart(2,"0")+"-"+String(d.getDate()).padStart(2,"0");return p.due<=lim}
+function kindBadge(p){return "<span class=\"badge\">"+esc(p.kind)+"</span>"+(p.status==="下書き"?" <span class=\"badge w\">下書き</span>":"")}
+function rowHTML(p,sn){return "<div class=\"row\" data-act=\"open\" data-id=\""+p.id+"\"><div class=\"tt\">"+esc(p.title)+"</div><div class=\"sb\">"+kindBadge(p)+"<span>"+esc(catStr(p.cat))+"</span>"+(p.atts&&p.atts.length?"<span>📎"+p.atts.length+"</span>":"")+"<span>"+shortDate(p.revised||p.updated)+"</span></div>"+(sn?"<div class=\"sn\">"+sn+"</div>":"")+"</div>"}
+function matchList(){var terms=norm(H.q).split(/\s+/).filter(Boolean);
+return S.pages.map(function(p){var f={t:p.title,c:(p.cat||[]).join(" "),b:plain(p.body),k:p.kw,v:[p.vendor,p.model,p.target,p.purpose].join(" "),x:p.text,s:p.src};
+var all=norm([f.t,f.c,f.b,f.k,f.v,f.x,f.s].join("\n"));if(!terms.every(function(w){return all.indexOf(w)>=0}))return null;
+var sn="",keys=["x","b","k"];for(var j=0;j<keys.length;j++){var raw=f[keys[j]]||"",nr=norm(raw),ix=nr.indexOf(terms[0]);if(ix>=0&&norm(f.t).indexOf(terms[0])<0){sn=(keys[j]==="x"?"資料の文字: ":keys[j]==="b"?"本文: ":"検索語: ")+"…"+esc(raw.replace(/\n/g," ").slice(Math.max(0,ix-12),ix+28))+"…";break}}
+return {p:p,sn:sn}}).filter(Boolean)}
+function renderRes(){var el=$("#res");if(!el)return;var h="";
+if(H.q.trim()){var r=matchList();h=r.length?"<div class=\"card\">"+r.map(function(x){return rowHTML(x.p,x.sn)}).join("")+"</div>":"<div class=\"empty\">見つかりませんでした</div>"}
+else if(H.mode==="tree"){var root=build();h=Object.keys(root.k).length?"<div class=\"card\">"+treeHTML(root,[])+"</div>":"<div class=\"empty\">"+(S.pages.length?"分類されたページがありません。「未整理」から分類します。":"まだページがありません。右下の＋から、書くか、取り込みます。")+"</div>"}
+else{var list=S.pages.filter(function(p){return H.mode==="unsorted"?!(p.cat&&p.cat.length):dueNear(p)});
+h=list.length?"<div class=\"card\">"+list.map(function(p){return rowHTML(p)}).join("")+"</div>":"<div class=\"empty\">"+(H.mode==="unsorted"?"未整理のページはありません":"見直し期限が近いページはありません")+"</div>"}
+el.innerHTML=h}
+function bkNotice(){if(!S.pages.length)return "";var d=S.lastBackup?days(S.lastBackup):null;if(d!==null&&d<14)return "";
+return "<div class=\"notice\">"+(d===null?"まだバックアップを取っていません。":"最後のバックアップから "+d+"日たっています。")+"<br><button class=\"btn\" data-act=\"bk\">バックアップを保存</button></div>"}
+function homeHTML(){var un=S.pages.filter(function(p){return !(p.cat&&p.cat.length)}).length,du=S.pages.filter(dueNear).length;
+return (persistOK?"":"<div class=\"notice\">この端末では保存が使えません。閉じると入力が消えます。</div>")+bkNotice()+
+"<div class=\"sbox\"><input id=\"q\" type=\"search\" placeholder=\"検索（題名・本文・業者名・型番・資料の文字）\" value=\""+esc(H.q)+"\"></div>"+
+"<div class=\"chips\"><button class=\"chip "+(H.mode==="tree"?"on":"")+"\" data-act=\"mode\" data-m=\"tree\">分類</button><button class=\"chip "+(H.mode==="unsorted"?"on":"")+"\" data-act=\"mode\" data-m=\"unsorted\">未整理 "+un+"</button><button class=\"chip "+(H.mode==="due"?"on":"")+"\" data-act=\"mode\" data-m=\"due\">見直し期限 "+du+"</button></div><div id=\"res\"></div><div class=\"crumb\" style=\"margin-top:14px;text-align:center\">"+statsLine()+"</div>"}
+function metaHTML(p){var r=[];function a(k,v){if(v)r.push("<dt>"+k+"</dt><dd>"+v+"</dd>")}
+a("対象",esc(p.target));a("用途",esc(p.purpose));a("業者・メーカー",esc(p.vendor));a("型番・機種",esc(p.model));a("版",esc(p.rev));a(p.kind==="外部資料"?"資料の発行日":"改訂日",fmtDate(p.revised));a("受け取った日",fmtDate(p.received));
+a("見直し期限",p.due?fmtDate(p.due)+(dueNear(p)?" <span class=\"badge r\">期限が近い</span>":""):"");
+a("出典URL",p.src?"<a href=\""+esc(p.src)+"\" target=\"_blank\" rel=\"noopener\">"+esc(p.src)+"</a>":"");a("取得日",fmtDate(p.fetched));
+return r.length?"<dl class=\"meta card\">"+r.join("")+"</dl>":""}
+function detailHTML(){var p=getPage(V.id);if(!p)return "<div class=\"empty\">ページが見つかりません</div>";
+var rb=renderBody(p.body),toc=rb.toc.filter(function(x){return x.n<=2});
+return "<div class=\"crumb\">"+esc(catStr(p.cat))+"</div><h1 class=\"dt\">"+esc(p.title)+"</h1><div>"+kindBadge(p)+(p.kind==="Web情報"?" <span class=\"badge w\">Web情報（取得日 "+shortDate(p.fetched)+"）</span>":"")+"</div>"+metaHTML(p)+
+(toc.length>=3?"<div class=\"sec\"><h3>目次</h3><div class=\"card toc\">"+toc.map(function(x){return "<a class=\"n"+x.n+"\" data-act=\"jump\" data-id=\""+x.id+"\">"+esc(x.t)+"</a>"}).join("")+"</div></div>":"")+
+(p.body.trim()?"<div class=\"sec\"><h3>"+(p.kind==="外部資料"?"要約・使い方メモ":"本文")+"</h3><div class=\"card body\">"+rb.html+"</div></div>":"")+
+(p.atts&&p.atts.length?"<div class=\"sec\"><h3>資料ファイル</h3><div class=\"card\">"+p.atts.map(function(a){return "<div class=\"file\"><div class=\"ic\">"+FT[a.type]+"</div><div class=\"nm\">"+esc(a.name)+"<small>"+fmtSize(a.size)+"</small></div><button class=\"btn\" data-act=\"openfile\" data-id=\""+a.id+"\">開く</button></div>"}).join("")+"</div></div>":"")+
+(p.text&&p.text.trim()?"<details class=\"more\"><summary>資料の文字（検索の対象）</summary><div class=\"card body\" style=\"white-space:pre-wrap;font-size:14px\">"+esc(p.text)+"</div></details>":"")+
+(p.kw?"<div class=\"crumb\">検索語: "+esc(p.kw)+"</div>":"")+
+"<div class=\"btns\"><button class=\"btn p\" data-act=\"edit\" data-id=\""+p.id+"\">編集</button><button class=\"btn\" data-act=\"print\" data-id=\""+p.id+"\">印刷プレビュー</button><button class=\"btn d\" data-act=\"del\" data-id=\""+p.id+"\">削除</button></div><div class=\"crumb\">作成 "+fmtDate(p.created)+" ／ 更新 "+fmtDate(p.updated)+"</div>"}
+function catOpts(){var s1={},s2={},s3={};S.pages.forEach(function(p){var c=p.cat||[];if(c[0])s1[c[0]]=1;if(c[1])s2[c[1]]=1;if(c[2])s3[c[2]]=1});
+function dl(id,o){return "<datalist id=\""+id+"\">"+Object.keys(o).map(function(k){return "<option value=\""+esc(k)+"\">"}).join("")+"</datalist>"}return dl("dl1",s1)+dl("dl2",s2)+dl("dl3",s3)}
+function filesEdit(){var a=E.p.atts.concat(E.add.map(function(x,i){return {id:"new"+i,name:x.name,size:x.size,type:ftype(x.name,x.type),isNew:1}}));
+return a.length?"<div class=\"card\">"+a.map(function(f){return "<div class=\"file\"><div class=\"ic\">"+FT[f.type]+"</div><div class=\"nm\">"+esc(f.name)+"<small>"+fmtSize(f.size)+(f.isNew?"（保存で追加）":"")+"</small></div><button class=\"btn d\" data-act=\"rmatt\" data-id=\""+f.id+"\">外す</button></div>"}).join("")+"</div>":""}
+function editHTML(){var p=E.p;return catOpts()+
+"<label class=\"f\">題名</label><input class=\"in\" id=\"e_title\" value=\""+esc(p.title)+"\">"+
+"<label class=\"f\">分類（分類1 → 分類2 → 分類3。空のままだと「未整理」）</label><div class=\"g3\"><input class=\"in\" id=\"e_c1\" list=\"dl1\" placeholder=\"分類1\" value=\""+esc((p.cat||[])[0]||"")+"\"><input class=\"in\" id=\"e_c2\" list=\"dl2\" placeholder=\"分類2\" value=\""+esc((p.cat||[])[1]||"")+"\"><input class=\"in\" id=\"e_c3\" list=\"dl3\" placeholder=\"分類3\" value=\""+esc((p.cat||[]).slice(2).join(" › ")||"")+"\"></div>"+
+"<div class=\"g2\"><div><label class=\"f\">種類</label><select class=\"in\" id=\"e_kind\">"+KINDS.map(function(k){return "<option"+(k===p.kind?" selected":"")+">"+k+"</option>"}).join("")+"</select></div><div><label class=\"f\">状態</label><select class=\"in\" id=\"e_status\">"+["下書き","公開"].map(function(k){return "<option"+(k===p.status?" selected":"")+">"+k+"</option>"}).join("")+"</select></div></div>"+
+"<label class=\"f\">本文（外部資料では、要約・使い方メモ）</label><div class=\"tbar\"><button data-tb=\"h\">見出し</button><button data-tb=\"s\">手順</button><button data-tb=\"u\">箇条書き</button><button data-tb=\"k\">チェック</button><button data-tb=\"c1\">注意</button><button data-tb=\"c2\">重要</button><button data-tb=\"c3\">ポイント</button><button data-tb=\"t\">表</button><button data-tb=\"b\">太字</button><button data-act=\"prev\" style=\"border-color:var(--pri);color:var(--pri)\">プレビュー</button></div>"+
+"<textarea class=\"in\" id=\"e_body\" style=\"min-height:240px\">"+esc(p.body)+"</textarea><div id=\"e_prev\" class=\"card body\" style=\"display:none\"></div>"+
+"<div class=\"g2\"><div><label class=\"f\">業者名・メーカー名</label><input class=\"in\" id=\"e_vendor\" value=\""+esc(p.vendor)+"\"></div><div><label class=\"f\">型番・機種</label><input class=\"in\" id=\"e_model\" value=\""+esc(p.model)+"\"></div></div>"+
+"<label class=\"f\">検索語（別名・読み・型番など。スペース区切り）</label><input class=\"in\" id=\"e_kw\" value=\""+esc(p.kw)+"\">"+
+"<label class=\"f\">資料の文字（PDFを開いて長押しでコピーした文字を貼る。検索の対象になります）</label><textarea class=\"in\" id=\"e_text\">"+esc(p.text)+"</textarea>"+
+"<label class=\"f\">資料ファイル（PDF・Excel・Word・画像。複数可。上限 "+S.maxmb+"MB）</label><div id=\"e_files\">"+filesEdit()+"</div><input type=\"file\" id=\"e_file\" multiple accept=\".pdf,.xlsx,.xls,.xlsm,.docx,.doc,.csv,image/*\" style=\"margin-top:6px\">"+
+"<details class=\"more\"><summary>そのほかの項目（対象・用途・版・日付・出典）</summary><div class=\"g2\"><div><label class=\"f\">対象（部署・店舗など）</label><input class=\"in\" id=\"e_target\" value=\""+esc(p.target)+"\"></div><div><label class=\"f\">用途・目的</label><input class=\"in\" id=\"e_purpose\" value=\""+esc(p.purpose)+"\"></div><div><label class=\"f\">版</label><input class=\"in\" id=\"e_rev\" value=\""+esc(p.rev)+"\" placeholder=\"第1版\"></div><div><label class=\"f\">改訂日／資料の発行日</label><input class=\"in\" type=\"date\" id=\"e_revised\" value=\""+esc(p.revised)+"\"></div><div><label class=\"f\">受け取った日</label><input class=\"in\" type=\"date\" id=\"e_received\" value=\""+esc(p.received)+"\"></div><div><label class=\"f\">見直し期限</label><input class=\"in\" type=\"date\" id=\"e_due\" value=\""+esc(p.due)+"\"></div></div><label class=\"f\">出典URL（Web情報）</label><input class=\"in\" id=\"e_src\" value=\""+esc(p.src)+"\"><label class=\"f\">取得日</label><input class=\"in\" type=\"date\" id=\"e_fetched\" value=\""+esc(p.fetched)+"\"></details>"+
+"<div class=\"btns\"><button class=\"btn p\" data-act=\"save\">保存</button><button class=\"btn\" data-act=\"back\">やめる</button></div>"}
+function render(){header();var app=$("#app"),h="";
+if(V.name==="home")h=homeHTML()+"<button class=\"fab\" data-act=\"fab\" aria-label=\"追加\">＋</button>";else if(V.name==="detail")h=detailHTML();else if(V.name==="edit")h=editHTML();
+app.innerHTML=h;if(V.name==="home"){renderRes();var q=$("#q");q.addEventListener("input",function(){H.q=q.value;renderRes()})}window.scrollTo(0,0)}
+
+/* ---------- 操作 ---------- */
+function go(n,id){V={name:n,id:id||null};render()}
+function newPage(){E={isNew:true,add:[],p:{id:uid(),title:"",cat:[],kind:"自作マニュアル",status:"下書き",rev:"",revised:"",received:"",due:"",vendor:"",model:"",target:"",purpose:"",src:"",fetched:"",kw:"",text:"",body:"",atts:[],created:todayISO(),updated:todayISO()}};go("edit")}
+function editPage(id){E={isNew:false,add:[],p:JSON.parse(JSON.stringify(getPage(id))),orig:getPage(id).cat||[]};go("edit",id)}
+function readForm(){var p=E.p,g=function(i){return $("#"+i).value};p.title=g("e_title").trim();
+var c3=g("e_c3").trim();p.cat=[g("e_c1").trim(),g("e_c2").trim()].filter(Boolean);if(c3){var o=(E.orig||[]);p.cat=p.cat.concat(o.length>3&&c3===o.slice(2).join(" › ")?o.slice(2):[c3])}
+p.kind=g("e_kind");p.status=g("e_status");p.body=g("e_body");p.vendor=g("e_vendor").trim();p.model=g("e_model").trim();p.kw=g("e_kw").trim();p.text=g("e_text");
+p.target=g("e_target").trim();p.purpose=g("e_purpose").trim();p.rev=g("e_rev").trim();p.revised=g("e_revised");p.received=g("e_received");p.due=g("e_due");p.src=g("e_src").trim();p.fetched=g("e_fetched")}
+async function savePage(){readForm();var p=E.p;if(!p.title){toast("題名を入れてください");return}
+for(var i=0;i<E.add.length;i++){var f=E.add[i],id="f"+Date.now().toString(36)+i+Math.random().toString(36).slice(2,5),ok=await putFile(id,f);p.atts.push({id:id,name:f.name,size:f.size,type:ftype(f.name,f.type)});if(!ok&&persistOK)toast("ファイルの保存に失敗: "+f.name)}
+p.updated=todayISO();var ix=S.pages.findIndex(function(x){return x.id===p.id});
+if(ix>=0){S.pages[ix].atts.forEach(function(a){if(!p.atts.some(function(b){return b.id===a.id}))delFile(a.id)});S.pages[ix]=p}else S.pages.unshift(p);
+await save();var id2=p.id;E=null;toast("保存しました");go("detail",id2)}
+async function addFiles(list){for(var i=0;i<list.length;i++){var r=await prepFile(list[i]);if(r)E.add.push(r)}$("#e_files").innerHTML=filesEdit()}
+async function bulkImport(list){var n=0,t=todayISO();
+for(var i=0;i<list.length;i++){var f=await prepFile(list[i]);if(!f)continue;var id="f"+Date.now().toString(36)+i+Math.random().toString(36).slice(2,5);await putFile(id,f);
+S.pages.unshift({id:uid(),title:f.name.replace(/\.[^.]+$/,""),cat:[],kind:"外部資料",status:"下書き",rev:"",revised:"",received:t,due:"",vendor:"",model:"",target:"",purpose:"",src:"",fetched:"",kw:"",text:"",body:"",atts:[{id:id,name:f.name,size:f.size,type:ftype(f.name,f.type)}],created:t,updated:t});n++}
+if(n){await save();H.mode="unsorted";H.q="";toast(n+"件を取り込みました。「未整理」から分類します")}render()}
+async function openFile(id){var rec=await getFile(id);if(!rec){toast("ファイルが見つかりません");return}
+var type=ftype(rec.name||"",rec.type||""),url=URL.createObjectURL(rec),o=document.createElement("div");o.className="full";
+var body=type==="pdf"?"<iframe src=\""+url+"\" style=\"width:100%;height:100%;border:0;background:#fff\" title=\"PDF\"></iframe>":type==="image"?"<img src=\""+url+"\" style=\"max-width:100%\" alt=\"\">":"<div class=\"empty\">この種類のファイルは、アプリの中では表示できません。<br>下のボタンから、ファイルアプリ・Excel・Wordなどで開きます。</div>";
+o.innerHTML="<div class=\"fh\"><button class=\"ibtn\" data-x=\"close\">‹ 閉じる</button><div style=\"flex:1;min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;font-weight:600\">"+esc(rec.name||"")+"</div></div><div class=\"fb\" style=\"padding:"+(type==="pdf"?"0":"12px")+"\">"+body+"</div><div style=\"padding:8px 12px calc(8px + env(safe-area-inset-bottom));background:var(--card);border-top:1px solid var(--line)\"><a class=\"btn p\" style=\"display:flex;align-items:center;justify-content:center;text-decoration:none\" href=\""+url+"\" target=\"_blank\" rel=\"noopener\">別の画面で開く</a></div>";
+o.addEventListener("click",function(e){if(e.target.getAttribute("data-x")==="close"){o.remove();setTimeout(function(){URL.revokeObjectURL(url)},1000)}});$("#ovroot").appendChild(o)}
+function printPreview(id){var p=getPage(id),rb=renderBody(p.body),conf=false;
+function draw(){var old=$("#pv");if(old)old.remove();var o=document.createElement("div");o.className="full";o.id="pv";
+o.innerHTML="<div class=\"fh\"><button class=\"ibtn\" data-x=\"close\">‹ 閉じる</button><div style=\"flex:1;font-weight:600\">印刷プレビュー（A4）</div><label style=\"font-size:14px\"><input type=\"checkbox\" id=\"pconf\" "+(conf?"checked":"")+"> 社外秘</label> <button class=\"btn p\" data-x=\"print\" style=\"margin-left:6px\">印刷</button></div><div class=\"fb\"><div class=\"paper\"><h1>"+esc(p.title)+"</h1><div class=\"pc\">"+esc(catStr(p.cat))+(p.vendor?" ／ "+esc(p.vendor):"")+(p.model?" ／ "+esc(p.model):"")+(conf?" ／ 【社外秘】":"")+"</div><div class=\"body\">"+rb.html+"</div><div class=\"pf\"><span>"+esc(p.rev||"版なし")+" ／ 改訂日 "+esc(fmtDate(p.revised)||"—")+"</span><span>印刷日 "+fmtDate(todayISO())+"</span></div></div></div>";
+o.addEventListener("click",function(e){var x=e.target.getAttribute("data-x");if(x==="close")o.remove();else if(x==="print"){try{window.print()}catch(er){toast("この画面では印刷できません")}}});
+o.addEventListener("change",function(e){if(e.target.id==="pconf"){conf=e.target.checked;draw()}});$("#ovroot").appendChild(o)}draw()}
+function toolbar(k){var ta=$("#e_body"),s=ta.selectionStart,e=ta.selectionEnd,v=ta.value,sel=v.slice(s,e),ls=v.lastIndexOf("\n",s-1)+1,pre={h:"## ",s:"1. ",u:"- ",k:"- [ ] ",c1:"!注意 ",c2:"!重要 ",c3:"!ポイント "}[k];
+if(k==="b"){var ins="**"+(sel||"太字")+"**";ta.value=v.slice(0,s)+ins+v.slice(e);ta.focus();ta.setSelectionRange(s+2,s+ins.length-2);return}
+if(k==="t"){var t="| 項目 | 内容 |\n|---|---|\n| 例 | 例 |\n";ta.value=v.slice(0,s)+(s>0&&v[s-1]!=="\n"?"\n":"")+t+v.slice(e);ta.focus();return}
+ta.value=v.slice(0,ls)+pre+v.slice(ls);ta.focus();ta.setSelectionRange(s+pre.length,s+pre.length)}
+
+/* ---------- バックアップと復元 ---------- */
+function bkName(){return "社内Wikiバックアップ_"+todayISO().replace(/-/g,"")+".wikibk"}
+async function makeBackup(){
+S.lastBackup=new Date().toISOString();var list=[],parts=[],miss=0,all=[];
+S.pages.forEach(function(p){(p.atts||[]).forEach(function(a){all.push(a)})});
+for(var i=0;i<all.length;i++){prog("バックアップ中… "+(i+1)+" / "+all.length);var b=await getFile(all[i].id);if(!b){miss++;continue}list.push({id:all[i].id,name:all[i].name,size:b.size,type:b.type||""});parts.push(b)}
+var hdr={app:"shain-wiki",fmt:1,ver:VER,saved:S.lastBackup,pages:S.pages.length,files:list.length,missing:miss,filelist:list,state:S},hb=new TextEncoder().encode(JSON.stringify(hdr)),ln=new Uint8Array(4);new DataView(ln.buffer).setUint32(0,hb.length,false);
+progDone();return {blob:new Blob([new TextEncoder().encode(MAGIC),ln,hb].concat(parts),{type:"application/octet-stream"}),miss:miss}}
+async function doBackup(share){
+try{var r=await makeBackup(),name=bkName();
+if(share&&navigator.canShare){var f=new File([r.blob],name,{type:"application/octet-stream"});if(navigator.canShare({files:[f]})){await navigator.share({files:[f],title:name})}else{toast("この端末では共有で保存できません。「バックアップを保存」を使ってください");return}}
+else{var u=URL.createObjectURL(r.blob),a=document.createElement("a");a.href=u;a.download=name;document.body.appendChild(a);a.click();a.remove();setTimeout(function(){URL.revokeObjectURL(u)},60000)}
+await save();toast("バックアップを作りました（"+fmtBig(r.blob.size)+"）"+(r.miss?"。見つからない資料 "+r.miss+"件":""));if(V.name==="home")render()}
+catch(e){progDone();if(e&&e.name==="AbortError")return;toast("バックアップに失敗しました")}}
+async function restoreFrom(file){
+try{var head=await file.slice(0,12).arrayBuffer();if(new TextDecoder().decode(head.slice(0,8))!==MAGIC){toast("社内Wikiのバックアップファイルではありません");return}
+var hl=new DataView(head).getUint32(8,false),hdr=JSON.parse(new TextDecoder().decode(await file.slice(12,12+hl).arrayBuffer())),off=12+hl;
+if(hdr.app!=="shain-wiki"||!hdr.state){toast("バックアップの形式が違います");return}
+confirmP("バックアップ（保存 "+new Date(hdr.saved).toLocaleString("ja-JP")+"、版 "+hdr.ver+"）から復元します。ページ "+hdr.pages+"件、資料 "+hdr.files+"件。いまのデータは、すべて置き換わります。","復元する",async function(){
+try{var old=[];S.pages.forEach(function(p){(p.atts||[]).forEach(function(a){old.push(a.id)})});for(var i=0;i<old.length;i++)await delFile(old[i]);
+var pos=off;for(var j=0;j<hdr.filelist.length;j++){var f=hdr.filelist[j];prog("復元中… "+(j+1)+" / "+hdr.filelist.length);await putFile(f.id,new File([file.slice(pos,pos+f.size)],f.name,{type:f.type}));pos+=f.size}
+S=Object.assign({pages:[],theme:"white",photo:800,maxmb:20,lastBackup:""},hdr.state);applyTheme();await save();progDone();toast("復元しました");go("home")}
+catch(e){progDone();toast("復元に失敗しました")}})}catch(e){toast("バックアップを読み込めません")}}
+
+/* ---------- 分類の整理・設定 ---------- */
+function catMove(){var o=document.createElement("div");o.className="ov";
+o.innerHTML=catOpts()+"<div class=\"sheet\"><h3>分類の整理</h3><div class=\"crumb\">「変更前」で始まる分類のページを、「変更後」に付け替えます（名前の変更・移動・統合に使えます）。</div><label class=\"f\">変更前（上の段から入力）</label><div class=\"g3\"><input class=\"in\" id=\"m_a1\" list=\"dl1\" placeholder=\"分類1\"><input class=\"in\" id=\"m_a2\" list=\"dl2\" placeholder=\"分類2\"><input class=\"in\" id=\"m_a3\" list=\"dl3\" placeholder=\"分類3\"></div><label class=\"f\">変更後（空欄にすると、その段を外す）</label><div class=\"g3\"><input class=\"in\" id=\"m_b1\" placeholder=\"分類1\"><input class=\"in\" id=\"m_b2\" placeholder=\"分類2\"><input class=\"in\" id=\"m_b3\" placeholder=\"分類3\"></div><div class=\"btns\"><button class=\"btn p\" data-x=\"go\">付け替える</button><button class=\"btn\" data-x=\"no\">やめる</button></div></div>";
+o.addEventListener("click",function(e){var x=e.target.getAttribute("data-x");if(e.target===o||x==="no"){o.remove();return}
+if(x==="go"){var g=function(i){return $("#"+i,o).value.trim()},a=[g("m_a1"),g("m_a2"),g("m_a3")].filter(Boolean),b=[g("m_b1"),g("m_b2"),g("m_b3")].filter(Boolean);
+if(!a.length){toast("変更前の分類を入れてください");return}
+var hit=S.pages.filter(function(p){var c=p.cat||[];return a.every(function(v,i){return c[i]===v})});if(!hit.length){toast("該当するページがありません");return}
+o.remove();confirmP(hit.length+"件の分類を「"+a.join(" › ")+"」から「"+(b.join(" › ")||"（なし）")+"」に付け替えます。","付け替える",async function(){hit.forEach(function(p){p.cat=b.concat((p.cat||[]).slice(a.length));p.updated=todayISO()});H.open={};await save();toast(hit.length+"件を付け替えました");render()})}});
+$("#ovroot").appendChild(o)}
+function settings(){var th=[["white","白"],["gray","グレー"],["dark","黒"],["auto","端末に合わせる"]];
+var big=[];S.pages.forEach(function(p){(p.atts||[]).forEach(function(a){big.push({p:p,a:a})})});big.sort(function(x,y){return y.a.size-x.a.size});
+var o=document.createElement("div");o.className="ov";
+o.innerHTML="<div class=\"sheet\"><h3>設定</h3><div class=\"hd\">背景の色</div>"+th.map(function(t){return "<div class=\"opt "+(S.theme===t[0]?"on":"")+"\" data-th=\""+t[0]+"\">"+(S.theme===t[0]?"✔ ":"")+t[1]+"</div>"}).join("")+
+statsBlock()+
+(big.length?"<div class=\"hd\"><b>大きい資料の順</b>（タップでページを開く）</div><div class=\"card\">"+big.slice(0,5).map(function(x){return "<div class=\"row\" data-open=\""+x.p.id+"\"><div class=\"tt\" style=\"font-size:14px\">"+esc(x.a.name)+"</div><div class=\"sb\"><span>"+fmtSize(x.a.size)+"</span><span>"+esc(x.p.title)+"</span></div></div>"}).join("")+"</div>":"")+
+"<div class=\"g2\"><div><label class=\"f\">写真の大きさ</label><select class=\"in\" id=\"s_photo\"><option value=\"640\">小 640px</option><option value=\"800\">標準 800px</option><option value=\"1024\">大 1024px</option></select></div><div><label class=\"f\">資料1件の上限</label><select class=\"in\" id=\"s_max\"><option value=\"20\">20MB</option><option value=\"50\">50MB</option><option value=\"100\">100MB</option></select></div></div>"+
+"<div class=\"hd\"><b>バックアップ</b>（最後: "+(S.lastBackup?fmtDate(S.lastBackup.slice(0,10))+"、"+days(S.lastBackup)+"日前":"まだ取っていません")+"）</div><div class=\"btns\" style=\"margin:6px 0\"><button class=\"btn p\" data-th=\"bk\">バックアップを保存</button><button class=\"btn\" data-th=\"share\">共有で保存</button><button class=\"btn\" data-th=\"rst\">復元する</button></div><input type=\"file\" id=\"rst\" style=\"display:none\">"+
+"<div class=\"crumb\">ページ・分類・設定と、添付した資料を、1つのファイルにまとめます。別のスマホでも、このファイルから同じ状態に戻せます。</div>"+
+"<div class=\"hd\"><b>整理</b></div><div class=\"btns\" style=\"margin:6px 0\"><button class=\"btn\" data-th=\"cat\">分類の整理</button><button class=\"btn d\" data-th=\"wipe\">全データを消す</button></div>"+
+"<div style=\"color:var(--sub);font-size:14px\">保存の状態: "+(persistOK?"この端末に保存されます":"この端末では保存できません")+"</div><div class=\"btns\"><button class=\"btn\" data-th=\"close\">閉じる</button></div></div>";
+o.addEventListener("click",function(ev){var op=ev.target.closest("[data-open]");if(op){o.remove();go("detail",op.getAttribute("data-open"));return}
+var t=ev.target.getAttribute("data-th");if(ev.target===o||t==="close"){o.remove();return}
+if(t==="bk"){o.remove();doBackup(false)}else if(t==="share"){o.remove();doBackup(true)}else if(t==="rst"){$("#rst",o).click()}
+else if(t==="cat"){o.remove();catMove()}
+else if(t==="wipe"){o.remove();confirmP("ページ "+S.pages.length+"件と資料をすべて消します。元に戻せません。先にバックアップを取ることをおすすめします。","すべて消す",async function(){S.pages.forEach(function(p){(p.atts||[]).forEach(function(a){delFile(a.id)})});S.pages=[];await save();toast("消しました");go("home")})}
+else if(t){S.theme=t;applyTheme();save();o.remove();settings()}});
+o.addEventListener("change",async function(ev){if(ev.target.id==="rst"){var f=ev.target.files[0];o.remove();if(f)restoreFrom(f)}else if(ev.target.id==="s_photo"){S.photo=+ev.target.value;save()}else if(ev.target.id==="s_max"){S.maxmb=+ev.target.value;save()}});
+$("#ovroot").appendChild(o);$("#s_photo",o).value=String(S.photo);$("#s_max",o).value=String(S.maxmb);
+try{navigator.storage.estimate().then(function(r){var el=document.getElementById("st_est");if(el&&r&&r.quota)el.textContent="端末の保存領域（ブラウザが示す値）: 使用 "+fmtBig(r.usage||0)+" ／ 上限の目安 "+fmtBig(r.quota)}).catch(function(){})}catch(e){}}
+
+/* ---------- イベント ---------- */
+document.addEventListener("click",function(e){
+var tb=e.target.closest("[data-tb]");if(tb){toolbar(tb.getAttribute("data-tb"));return}
+var el=e.target.closest("[data-act]");if(!el)return;var a=el.getAttribute("data-act"),id=el.getAttribute("data-id");
+if(a==="open")go("detail",id);
+else if(a==="back"){if(V.name==="edit"&&!E.isNew)go("detail",E.p.id);else{E=null;go("home")}}
+else if(a==="mode"){H.mode=el.getAttribute("data-m");H.q="";render()}
+else if(a==="tog"){var k=el.getAttribute("data-key");H.open[k]=!H.open[k];renderRes()}
+else if(a==="fab"){var o=document.createElement("div");o.className="ov";
+o.innerHTML="<div class=\"sheet\"><h3>追加する</h3><div class=\"opt\" data-fab=\"new\">📝 新しいページを書く</div><div class=\"opt\" data-fab=\"md\">📥 Markdownを取り込む（Obsidianのメモ。複数選べます）</div><div class=\"opt\" data-fab=\"fld\">📂 フォルダごと取り込む（Obsidianのフォルダ）</div><div class=\"opt\" data-fab=\"imp\">📎 資料を取り込む（PDF・Excel・Word。複数選べます）</div><input type=\"file\" id=\"f_imp\" multiple accept=\".pdf,.xlsx,.xls,.xlsm,.docx,.doc,.csv,image/*\" style=\"display:none\"><input type=\"file\" id=\"f_md\" multiple style=\"display:none\"><input type=\"file\" id=\"f_fld\" webkitdirectory multiple style=\"display:none\"></div>";
+o.addEventListener("click",function(ev){var f=ev.target.closest("[data-fab]");if(f){var w=f.getAttribute("data-fab");if(w==="new"){o.remove();newPage()}else $(w==="imp"?"#f_imp":w==="md"?"#f_md":"#f_fld",o).click()}else if(ev.target===o)o.remove()});
+o.addEventListener("change",function(ev){var l=ev.target.files;if(!l||!l.length)return;var w=ev.target.id;o.remove();if(w==="f_imp")bulkImport(l);else startMDImport(l)});$("#ovroot").appendChild(o)}
+else if(a==="edit")editPage(id);
+else if(a==="save")savePage();
+else if(a==="bk")doBackup(false);
+else if(a==="del"){confirmP("このページを削除します。元に戻せません。","削除する",async function(){var p=getPage(id);(p.atts||[]).forEach(function(x){delFile(x.id)});S.pages=S.pages.filter(function(x){return x.id!==id});await save();toast("削除しました");go("home")})}
+else if(a==="print")printPreview(id);
+else if(a==="openfile")openFile(id);
+else if(a==="jump"){var t=document.getElementById(id);if(t)t.scrollIntoView({behavior:"smooth",block:"start"})}
+else if(a==="rmatt"){if(id.indexOf("new")===0){E.add.splice(+id.slice(3),1)}else{E.p.atts=E.p.atts.filter(function(x){return x.id!==id})}$("#e_files").innerHTML=filesEdit()}
+else if(a==="prev"){var pv=$("#e_prev"),ta=$("#e_body"),on=pv.style.display==="none";if(on){pv.innerHTML=renderBody(ta.value).html||"<span style=\"color:var(--sub)\">（本文が空です）</span>";pv.style.display="block";ta.style.display="none";el.textContent="編集に戻る"}else{pv.style.display="none";ta.style.display="block";el.textContent="プレビュー"}}
+else if(a==="settings")settings()});
+document.addEventListener("change",function(e){if(e.target.id==="e_file"){addFiles(e.target.files).then(function(){e.target.value=""})}});
+
+(async function init(){
+idb=await openDB();persistOK=!!idb;var raw=await idbGet("kv","db");
+if(raw){try{var d=JSON.parse(raw);if(d&&d.pages)S=Object.assign({pages:[],theme:"white",photo:800,maxmb:20,lastBackup:""},d)}catch(e){}}
+S.pages.forEach(function(p){if(p.target==null)p.target="";if(p.purpose==null)p.purpose=""});
+applyTheme();render();
+try{if(navigator.storage&&navigator.storage.persist)navigator.storage.persist()}catch(e){}
+try{if("serviceWorker" in navigator&&location.protocol.indexOf("http")===0)navigator.serviceWorker.register("sw.js").catch(function(){})}catch(e){}})();
+</script>
+</body>
+</html>
