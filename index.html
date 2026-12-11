@@ -54,7 +54,7 @@ h1.dt{font-size:21px;margin:2px 0 8px;line-height:1.35}
 .body{padding:12px 14px;word-break:break-word}
 .body h2{font-size:19px;margin:18px 0 6px;padding-bottom:4px;border-bottom:2px solid var(--priBg)}
 .body h3{font-size:17px;margin:14px 0 4px}.body h4{font-size:16px;margin:12px 0 4px;color:var(--pri)}
-.body p{margin:6px 0}.body hr{border:0;border-top:1px solid var(--line);margin:14px 0}
+.body p{margin:6px 0}.body a{color:var(--pri);text-decoration:underline;text-underline-offset:2px;word-break:break-all}.body li a,.body td a{display:inline-block;padding:3px 0}.body hr{border:0;border-top:1px solid var(--line);margin:14px 0}
 .steps{padding-left:0;list-style:none;counter-reset:s;margin:8px 0}
 .steps li{counter-increment:s;position:relative;padding:4px 0 8px 40px}
 .steps li::before{content:counter(s);position:absolute;left:0;top:4px;width:28px;height:28px;border-radius:14px;background:var(--pri);color:var(--priFg);font-weight:700;text-align:center;line-height:28px;font-size:14px}
@@ -116,7 +116,7 @@ details.more{margin:10px 0}details.more summary{cursor:pointer;color:var(--pri);
 <div id="toastroot"></div>
 <script>
 "use strict";
-var VER="v0.3",VDATE="2026/12/11";
+var VER="v0.3.1",VDATE="2026/12/11";
 var KINDS=["自作マニュアル","規則","手順","外部資料","Web情報","その他"];
 var GUIDE_MB=300,MAGIC="WIKIBK01",DBNAME="wiki-v1";
 var S={pages:[],theme:"white",photo:800,maxmb:20,lastBackup:""};
@@ -150,7 +150,12 @@ async function getFile(id){if(memFiles[id])return memFiles[id];return await idbG
 async function delFile(id){delete memFiles[id];await idbDel("files",id)}
 
 /* ---------- 本文の描画 ---------- */
-function inl(s){var t=esc(s).replace(/\*\*(.+?)\*\*/g,"<b>$1</b>");t=t.replace(/\[([^\]]+)\]\((https?:[^)\s]+)\)/g,"<a href=\"$2\" target=\"_blank\" rel=\"noopener\">$1</a>");return t.replace(/\[([^\]]+)\]\((?!https?:)[^)]*\)/g,"$1")}
+function inl(s){var L=[];function ph(a,u){L.push("<a href=\""+u+"\" data-ext=\"1\" target=\"_blank\" rel=\"noopener\">"+a+"</a>");return "\u0001"+(L.length-1)+"\u0001"}
+var t=esc(s).replace(/\*\*(.+?)\*\*/g,"<b>$1</b>");
+t=t.replace(/\[([^\]]+)\]\(((?:https?:|mailto:|tel:)[^)\s]+)\)/g,function(m,a,u){return ph(a,u)});
+t=t.replace(/https?:\/\/(?:(?!&(?:quot|gt|lt);)[^\s<>"（）()「」『』、。，\u0001])+/g,function(u){var tail="";var m=u.match(/[.,;:!?]+$/);if(m){tail=m[0];u=u.slice(0,-tail.length)}return ph(u,u)+tail});
+t=t.replace(/\[([^\]]+)\]\((?!https?:|mailto:|tel:)[^)]*\)/g,"$1");
+return t.replace(/\u0001(\d+)\u0001/g,function(m,k){return L[+k]})}
 function callout(label,html){var c=label==="注意"?"c1":label==="重要"?"c2":"c3";return "<div class=\"call "+c+"\"><b class=\"lb\">"+(label==="注意"?"⚠ 注意":label==="重要"?"❗ 重要":"💡 ポイント")+"</b>"+html+"</div>"}
 function renderBody(t){
 var L=String(t||"").replace(/\r\n?/g,"\n").split("\n").map(function(s){return s.replace(/\s+$/,"")}),i=0,h="",toc=[],m;
@@ -404,7 +409,7 @@ $("#ovroot").appendChild(o);$("#s_photo",o).value=String(S.photo);$("#s_max",o).
 try{navigator.storage.estimate().then(function(r){var el=document.getElementById("st_est");if(el&&r&&r.quota)el.textContent="端末の保存領域（ブラウザが示す値）: 使用 "+fmtBig(r.usage||0)+" ／ 上限の目安 "+fmtBig(r.quota)}).catch(function(){})}catch(e){}}
 
 /* ---------- イベント ---------- */
-document.addEventListener("click",function(e){
+document.addEventListener("click",function(e){var ln=e.target.closest&&e.target.closest("a[data-ext]");if(ln){e.preventDefault();var u=ln.getAttribute("href");var w=null;try{w=window.open(u,"_blank")}catch(er){}if(!w)location.href=u;return}
 var tb=e.target.closest("[data-tb]");if(tb){toolbar(tb.getAttribute("data-tb"));return}
 var el=e.target.closest("[data-act]");if(!el)return;var a=el.getAttribute("data-act"),id=el.getAttribute("data-id");
 if(a==="open")go("detail",id);
